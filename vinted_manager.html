@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Vinted Manager</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#697386;--blue:#2457d6;--line:#e4e8f0;--red:#c93645;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#172554;color:#fff;padding:22px 18px 18px}header h1{margin:0;font-size:23px}header p{margin:4px 0 0;color:#cbd5e1;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.stat,.panel,.item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}nav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 5px;color:var(--ink);font-weight:650}nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+h2{font-size:18px;margin:8px 0 12px}.muted{color:var(--muted);font-size:13px}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px}.item strong{display:block}.item small{color:var(--muted)}.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:650}.secondary{background:#eef2ff;color:#2446a5;border:0;border-radius:9px;padding:8px 10px}.danger{background:#fff0f1;color:var(--red);border:0;border-radius:9px;padding:8px 10px}
+form{display:grid;gap:9px;margin:10px 0 16px}input,select{width:100%;padding:11px 12px;border:1px solid #d8deea;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}label{font-size:13px;color:var(--muted)}.field{display:grid;gap:5px}.empty{padding:18px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:13px}
+.badge{font-size:12px;border-radius:20px;padding:4px 8px;background:#eef2ff;color:#304eaa}.badge.done{background:#e8f7ef;color:#13734d}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}.top-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}nav{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body>
+<header><h1>Vinted Manager</h1><p>El centre de control de la teua botiga de quadres</p></header>
+<main>
+<section class="stats">
+<div class="stat"><small>Comandes</small><strong id="sOrders">0</strong></div>
+<div class="stat"><small>Ingressos entregats</small><strong id="sRevenue">0,00 €</strong></div>
+<div class="stat"><small>Productes</small><strong id="sProducts">0</strong></div>
+<div class="stat"><small>Materials</small><strong id="sMaterials">0</strong></div>
+</section>
+<nav id="nav">
+<button class="active" data-tab="home">Inici</button><button data-tab="products">Productes</button><button data-tab="orders">Comandes</button><button data-tab="materials">Materials</button><button data-tab="finance">Finances</button><button data-tab="vinted">Vinted</button>
+</nav>
+<section id="home" class="tab">
+<h2>Resum de la botiga</h2><div class="panel"><div class="row"><strong>Últimes comandes</strong><span class="muted">Activitat recent</span></div><div id="recent" class="list" style="margin-top:10px"></div></div>
+<div class="top-actions"><button class="primary" onclick="showTab('orders')">+ Nova comanda</button><button class="secondary" onclick="showTab('materials')">Gestionar materials</button></div>
+</section>
+<section id="products" class="tab hidden"><h2>Catàleg de productes</h2>
+<form id="productForm"><div class="field"><label>Nom del producte</label><input id="pName" placeholder="Ex. Quadre personalitzat" required></div><div class="row"><div class="field" style="flex:1"><label>Preu (€)</label><input id="pPrice" type="number" min="0" step=".01" value="9.95" required></div><div class="field" style="flex:1"><label>Estoc</label><input id="pStock" type="number" min="0" step="1" value="0" required></div></div><button class="primary">Afegir producte</button></form><div id="productList" class="list"></div></section>
+<section id="orders" class="tab hidden"><h2>Comandes</h2>
+<form id="orderForm"><div class="field"><label>Producte / client</label><input id="oName" placeholder="Ex. Quadre de..." required></div><div class="field"><label>Import (€)</label><input id="oPrice" type="number" min="0" step=".01" value="9.95" required></div><div class="field"><label>Estat</label><select id="oStatus"><option>Pendent</option><option>Preparant</option><option>Enviada</option><option>Entregada</option></select></div><button class="primary">Registrar comanda</button></form><div id="orderList" class="list"></div></section>
+<section id="materials" class="tab hidden"><h2>Magatzem de materials</h2>
+<form id="materialForm"><div class="field"><label>Material</label><input id="mName" placeholder="Ex. Marc A3" required></div><div class="field"><label>Quantitat inicial</label><input id="mQty" type="number" min="0" step="1" value="1" required></div><button class="primary">Afegir material</button></form><div id="materialList" class="list"></div></section>
+<section id="finance" class="tab hidden"><h2>Finances</h2><div class="panel"><div class="muted">Ingressos de comandes entregades</div><strong id="fRevenue" style="font-size:26px">0,00 €</strong><div class="field" style="margin-top:14px"><label>Altres despeses (€)</label><input id="expenses" type="number" min="0" step=".01" value="0"></div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0"><div class="muted">Resultat estimat</div><strong id="profit" style="font-size:26px">0,00 €</strong></div><p class="note">Estimació bàsica: ingressos menys les despeses que introduïsques. Afig també materials, embalatge, enviament i comissions per obtindre un resultat més real.</p></section>
+<section id="vinted" class="tab hidden"><h2>Vinted</h2><div class="panel"><strong>Accés a la teua botiga</strong><p class="muted">Aquesta app és un gestor independent. No està connectada directament a Vinted i no pot llegir missatges, publicar ni gestionar vendes automàticament.</p><a class="btn primary" style="display:inline-block;text-decoration:none" href="https://www.vinted.es/" target="_blank" rel="noopener">Obrir Vinted ↗</a></div><p class="note">Pots registrar ací les comandes i controlar l'estoc manualment. No introduïsques contrasenyes ni dades bancàries en aquesta app.</p></section>
+<p class="note">Les dades es guarden en aquest dispositiu i navegador. Si esborres les dades del navegador o canvies de dispositiu, pots perdre-les. Exporta una còpia periòdicament.</p>
+<div class="top-actions"><button class="secondary" id="exportBtn">Exportar còpia de seguretat</button><label class="secondary" style="cursor:pointer">Importar còpia<input id="importFile" type="file" accept="application/json" hidden></label></div>
+</main>
+<script>
+const KEY='vinted-manager-v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"orders":[],"materials":[],"expenses":0}');
+const $=id=>document.getElementById(id);
+const money=n=>(Number(n)||0).toLocaleString('ca-ES',{style:'currency',currency:'EUR'});
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==t));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===t))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function render(){
+ const rev=data.orders.filter(x=>x.status==='Entregada').reduce((s,x)=>s+Number(x.price),0);
+ $('sOrders').textContent=data.orders.length;$('sRevenue').textContent=money(rev);$('sProducts').textContent=data.products.length;$('sMaterials').textContent=data.materials.length;$('fRevenue').textContent=money(rev);$('profit').textContent=money(rev-Number(data.expenses||0));$('expenses').value=data.expenses||0;
+ $('productList').innerHTML=data.products.length?data.products.map((x,i)=>`<div class="item"><div><strong>${esc(x.name)}</strong><small>${money(x.price)} · Estoc: ${x.stock}</small></div><div class="actions"><button class="secondary" onclick="adjustProduct(${i},-1)">−</button><button class="secondary" onclick="adjustProduct(${i},1)">+</button><button class="danger" onclick="removeItem('products',${i})">×</button></div></div>`).join(''):'<div class="empty">Encara no hi ha productes.</div>';
+ $('orderList').innerHTML=data.orders.length?data.orders.map((x,i)=>`<div class="item"><div><strong>${esc(x.name)}</strong><small>${money(x.price)}</small></div><div class="actions"><select aria-label="Estat de comanda" onchange="setStatus(${i},this.value)">${['Pendent','Preparant','Enviada','Entregada'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="danger" onclick="removeItem('orders',${i})">×</button></div></div>`).join(''):'<div class="empty">Encara no hi ha comandes.</div>';
+ $('materialList').innerHTML=data.materials.length?data.materials.map((x,i)=>`<div class="item"><div><strong>${esc(x.name)}</strong><small>${x.qty} unitats</small></div><div class="actions"><button class="secondary" onclick="adjustMaterial(${i},-1)">−</button><button class="secondary" onclick="adjustMaterial(${i},1)">+</button><button class="danger" onclick="removeItem('materials',${i})">×</button></div></div>`).join(''):'<div class="empty">Encara no hi ha materials.</div>';
+ $('recent').innerHTML=data.orders.length?data.orders.slice(-4).reverse().map(x=>`<div class="row"><span>${esc(x.name)}<br><small class="muted">${x.status}</small></span><strong>${money(x.price)}</strong></div>`).join(''):'<div class="empty">Les comandes que registres apareixeran ací.</div>';
+}
+function removeItem(k,i){if(confirm('Eliminar aquest element?')){data[k].splice(i,1);save()}}
+function adjustProduct(i,n){data.products[i].stock=Math.max(0,Number(data.products[i].stock)+n);save()}
+function adjustMaterial(i,n){data.materials[i].qty=Math.max(0,Number(data.materials[i].qty)+n);save()}
+function setStatus(i,s){data.orders[i].status=s;save()}
+$('productForm').onsubmit=e=>{e.preventDefault();data.products.push({name:$('pName').value.trim(),price:Number($('pPrice').value),stock:Number($('pStock').value)});e.target.reset();$('pPrice').value='9.95';save()};
+$('orderForm').onsubmit=e=>{e.preventDefault();data.orders.push({name:$('oName').value.trim(),price:Number($('oPrice').value),status:$('oStatus').value});e.target.reset();$('oPrice').value='9.95';save()};
+$('materialForm').onsubmit=e=>{e.preventDefault();data.materials.push({name:$('mName').value.trim(),qty:Number($('mQty').value)});e.target.reset();$('mQty').value='1';save()};
+$('expenses').onchange=e=>{data.expenses=Math.max(0,Number(e.target.value)||0);save()};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vinted-manager-copia.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.products)||!Array.isArray(d.orders)||!Array.isArray(d.materials))throw Error();data=d;save();alert('Còpia importada correctament.')}catch{alert('El fitxer no és una còpia vàlida.')}e.target.value=''};
+render();
+</script></body></html>
